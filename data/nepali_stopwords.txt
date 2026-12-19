@@ -1,0 +1,68 @@
+# Nepali stopwords used ONLY by the TF-IDF models (BiLSTM and transformers see all words).
+# A short, conservative list of grammatical words: postpositions, pronouns,
+# auxiliaries and conjunctions. REVIEW IT before running and add or remove words.
+#
+# NEVER add negation, contrast or emphasis words. They carry sentiment:
+#   न, छैन, होइन, नहुने, नभएको, नगर्ने, तर, नै
+#
+# Lines starting with # are ignored.
+र
+पनि
+छ
+हो
+को
+का
+की
+ले
+लाई
+मा
+बाट
+देखि
+सँग
+संग
+भन्दा
+लागि
+तथा
+वा
+अनि
+यो
+त्यो
+यी
+ती
+यस
+उक्त
+उनी
+उनको
+उनले
+म
+मेरो
+हामी
+हाम्रो
+तपाईं
+तिमी
+आफ्नो
+यहाँ
+त्यहाँ
+हरु
+हरू
+गर्न
+गर्ने
+गरेको
+गरेका
+गर्दै
+भएको
+भएका
+भयो
+हुने
+हुन
+थियो
+थिए
+छन्
+रहेको
+रहेका
+साथै
+बारे
+भने
+भन्ने
+जुन
+जो

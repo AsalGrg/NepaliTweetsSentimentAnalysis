@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# trained models are large; they are re-created by the training scripts
+models/*
+!models/.gitkeep
+
+# keep the data and results in the repo (the brief asks for the dataset)

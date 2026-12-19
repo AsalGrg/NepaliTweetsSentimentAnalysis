@@ -1,0 +1,60 @@
+{
+  "raw_file": "train-00000-of-00001.parquet",
+  "n_raw": 33471,
+  "raw_class_counts": {
+    "positive": 14996,
+    "negative": 13604,
+    "neutral": 4871
+  },
+  "hashtag_mode": "keep_word",
+  "split_seed": 42,
+  "n_empty_after_cleaning": 0,
+  "n_conflicting_rows_removed": 16,
+  "n_duplicates_removed": 8,
+  "n_clean": 33447,
+  "clean_class_counts": {
+    "positive": 14987,
+    "negative": 13593,
+    "neutral": 4867
+  },
+  "train_pool_size": 23412,
+  "train_pool_class_counts": {
+    "positive": 10490,
+    "negative": 9515,
+    "neutral": 3407
+  },
+  "val_size": 5017,
+  "val_class_counts": {
+    "positive": 2248,
+    "negative": 2039,
+    "neutral": 730
+  },
+  "test_size": 5018,
+  "test_class_counts": {
+    "positive": 2249,
+    "negative": 2039,
+    "neutral": 730
+  },
+  "subset_class_counts": {
+    "500": {
+      "positive": 224,
+      "negative": 203,
+      "neutral": 73
+    },
+    "1000": {
+      "positive": 448,
+      "negative": 406,
+      "neutral": 146
+    },
+    "2000": {
+      "positive": 896,
+      "negative": 813,
+      "neutral": 291
+    },
+    "5000": {
+      "positive": 2240,
+      "negative": 2032,
+      "neutral": 728
+    }
+  }
+}
