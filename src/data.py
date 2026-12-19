@@ -91,6 +91,19 @@ LABEL_CANDIDATES = ["Sentiment", "sentiment", "label", "Label", "labels",
                     "polarity", "Polarity", "class"]
 
 
+def load_stopwords(path=None):
+    """Read data/nepali_stopwords.txt into a set (lines starting with # are skipped)."""
+    path = Path(path or config.STOPWORDS_FILE)
+    if not path.exists():
+        return set()
+    words = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            words.add(unicodedata.normalize("NFC", line))
+    return words
+
+
 def _read_any(path):
     """Open the file with the right pandas reader for its type (.csv, .xlsx, ...)."""
     suffix = path.suffix.lower()
@@ -179,7 +192,6 @@ def load_split(name):
     return pd.read_csv(path)
 
 
-
 def class_quotas(label_counts, n):
     """How many tweets of each class go into a subset of size n.
 
@@ -196,3 +208,32 @@ def class_quotas(label_counts, n):
         quotas[c] += 1
     return quotas
 
+
+def get_train_subset(train_pool, size, seed):
+    """Return the stratified training subset for (size, seed).
+
+    Subsets are NESTED: for a given seed, the 500-tweet subset is contained in
+    the 1000-tweet subset, which is contained in the 2000 one, and so on. So a
+    change between sizes comes from the added data, not from a different draw.
+    The order is fixed by subsets/order_seed{seed}.csv (made by make_splits).
+    """
+    if size == "full":
+        return train_pool.copy()                 # "full" = every training tweet
+    # the shuffled order saved by make_splits.py for this seed
+    order = pd.read_csv(config.SPLIT_DIR / "subsets" / f"order_seed{seed}.csv")
+    if size > len(train_pool):
+        raise ValueError(f"Subset size {size} > training pool {len(train_pool)}")
+    counts = train_pool["label"].value_counts().to_dict()
+    quotas = class_quotas(counts, size)          # e.g. 225 pos / 175 neg / 100 neu
+    # keep tweet if its position in its class's shuffled list is below the quota
+    # (first 225 positives, first 175 negatives, ...). Bigger n = longer prefix,
+    # which is why the subsets are nested.
+    keep = order[order.apply(lambda r: r["class_rank"] < quotas[r["label"]], axis=1)]
+    subset = train_pool[train_pool["id"].isin(set(keep["id"]))]
+    assert len(subset) == size, (len(subset), size)
+    return subset.copy()
+
+
+def size_label(size):
+    """500 -> "500", "full" -> "full" (the text form saved in results files)."""
+    return "full" if size == "full" else str(size)
